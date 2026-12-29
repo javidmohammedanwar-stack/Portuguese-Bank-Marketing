@@ -1,0 +1,105 @@
+{
+  "dataset_sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+  "exact_duplicate_rows": 12,
+  "inputs": 20,
+  "model_features": [
+    "default",
+    "housing",
+    "loan",
+    "poutcome",
+    "previous",
+    "recency_days",
+    "recency_known"
+  ],
+  "positive_total": 4640,
+  "rows": 41188,
+  "seed": 42,
+  "selected": "logistic_regression",
+  "splits": {
+    "test": {
+      "positive": 2540,
+      "prevalence": 0.3083272638990046,
+      "rows": 8238,
+      "start": 32950,
+      "stop_exclusive": 41188
+    },
+    "train": {
+      "positive": 1188,
+      "prevalence": 0.04807381029459372,
+      "rows": 24712,
+      "start": 0,
+      "stop_exclusive": 24712
+    },
+    "validation": {
+      "positive": 912,
+      "prevalence": 0.11070648215586307,
+      "rows": 8238,
+      "start": 24712,
+      "stop_exclusive": 32950
+    }
+  },
+  "test": {
+    "frozen_threshold": {
+      "f1": 0.4490850821875323,
+      "fn": 368,
+      "fp": 4961,
+      "precision": 0.30450021029020047,
+      "recall": 0.8551181102362204,
+      "selected": 7133,
+      "threshold": 0.04,
+      "tn": 737,
+      "tp": 2172
+    },
+    "prior_baseline": {
+      "average_precision": 0.3083272638990046,
+      "brier": 0.28099342234858143,
+      "roc_auc": 0.5
+    },
+    "retrospective_top_10_pct": {
+      "boundary_score": 0.051112752671817245,
+      "lift": 2.109724027215045,
+      "precision": 0.6504854368932039,
+      "recall": 0.2110236220472441,
+      "selected": 824,
+      "subscriptions": 536,
+      "tied_at_boundary": 1629
+    },
+    "selected_model": {
+      "average_precision": 0.4042228616339589,
+      "brier": 0.2630127591664769,
+      "roc_auc": 0.5753708995834981
+    }
+  },
+  "test_rows_matching_earlier_non_duration_inputs": 2,
+  "unknown_categories": {
+    "default": 8597,
+    "education": 1731,
+    "housing": 990,
+    "job": 330,
+    "loan": 990,
+    "marital": 80
+  },
+  "validation": {
+    "hist_gradient_boosting": {
+      "average_precision": 0.1202094170899458,
+      "brier": 0.1021034825529806,
+      "roc_auc": 0.5183208776958775
+    },
+    "logistic_regression": {
+      "average_precision": 0.1366354704004565,
+      "brier": 0.10366992221234123,
+      "roc_auc": 0.5726755463597568
+    },
+    "prior_baseline": {
+      "average_precision": 0.11070648215586307,
+      "brier": 0.1023734085490181,
+      "roc_auc": 0.5
+    }
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0"
+  }
+}
