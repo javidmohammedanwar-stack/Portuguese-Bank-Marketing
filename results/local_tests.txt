@@ -1,0 +1,12 @@
+test_all_models_fit_training_and_predict_unseen_category (test_benchmark.BenchmarkTests.test_all_models_fit_training_and_predict_unseen_category) ... ok
+test_bad_source_refused (test_benchmark.BenchmarkTests.test_bad_source_refused) ... ok
+test_chronological_slices (test_benchmark.BenchmarkTests.test_chronological_slices) ... ok
+test_duration_and_target_cannot_change_features (test_benchmark.BenchmarkTests.test_duration_and_target_cannot_change_features) ... ok
+test_feature_allowlist_and_sentinel (test_benchmark.BenchmarkTests.test_feature_allowlist_and_sentinel) ... ok
+test_threshold_and_budget (test_benchmark.BenchmarkTests.test_threshold_and_budget) ... ok
+test_verified_real_data (test_benchmark.BenchmarkTests.test_verified_real_data) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.496s
+
+OK
