@@ -12,6 +12,16 @@ Use the **bank-additional-full.csv** variant from the official UCI archive. The 
 
 Moro, S., Rita, P., & Cortez, P. (2014). *Bank Marketing* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5K306. [Source](https://archive.ics.uci.edu/dataset/222/bank+marketing) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+## Architecture and toolkit
+
+Python, pandas, NumPy and scikit-learn.
+
+```text
+Official archive → checksum + schema checks → chronological split
+  → leakage-aware preprocessing → baseline / candidate models
+  → validation selection → final holdout → aggregate metrics
+```
+
 ## Reproduce locally
 
 Tested with Python 3.12.16 and the scientific dependency versions in requirements.txt (existing local environment; fresh installation not independently verified here).
@@ -19,7 +29,7 @@ Tested with Python 3.12.16 and the scientific dependency versions in requirement
 ```bash
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m src.fetch_data
 python -m unittest discover -s tests -v
@@ -40,9 +50,17 @@ Model selection uses average precision on the chronological validation block (no
 
 The test subscription rate is 30.83%, compared with 4.81% in training. Performance is modest, calibration is weak and threshold transfer is unreliable: threshold 0.04 selects 7,133 of 8,238 rows. A retrospective top-10% rank selects 824 rows, of which 536 were positive; however 1,629 rows tie at the boundary, and the tie-break uses original row order. This is not a valid estimate of live randomized lift or customer response to outreach. See [methodology and limitations](docs/METHODOLOGY.md) and [actual aggregate results](results/metrics.json).
 
+![Held-out average precision and ROC-AUC: baseline 0.3083 and 0.5000, logistic regression 0.4042 and 0.5754.](benchmark.png)
+
+## Business and learning insights
+
+The ranking experiment shows why pre-contact feature availability, time-aware validation, class-prior changes and calibration matter in campaign analysis. It does not establish causal targeting lift or readiness for customer outreach.
+
+Next steps: validate on newer independent records, assess calibration drift, clarify repeated-customer risks, and evaluate consent and fairness with appropriate governance before any practical use.
+
 ## Tests
 
-Seven local tests include source integrity, chronological separation, feature leakage controls, sentinel handling, unseen categories and ranking/threshold logic. The real-data integrity test skips if data is absent; the proposed CI executes the remaining six, offline after installing dependencies. CI is not yet run on GitHub.
+Seven local tests include source integrity, chronological separation, feature leakage controls, sentinel handling, unseen categories and ranking/threshold logic. All seven tests passed locally with the real dataset. The public [GitHub Actions run](https://github.com/javidmohammedanwar-stack/Portuguese-Bank-Marketing/actions/runs/52452134426/job/162260568933) passed six tests and skipped the real-data integrity test because the data was absent; CI does not by itself reproduce the real-data metrics.
 
 ## Responsible use
 
